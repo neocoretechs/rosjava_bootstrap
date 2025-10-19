@@ -15,5 +15,6 @@ public interface CommandLineVariables {
   public static String ROS_MASTER_URI = "__master";
   public static String NODE_NAME = "__name";
   public static String NODE_VISIBILITY = "__visibility";
+  public static Object ROS_MASTER_IFACE = "__iface";
   
 }

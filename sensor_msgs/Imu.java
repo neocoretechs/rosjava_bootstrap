@@ -1,5 +1,8 @@
 package sensor_msgs;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 public class Imu implements org.ros.internal.message.Message, java.io.Serializable {
 	private static final long serialVersionUID = -1L;
 	public static final java.lang.String _TYPE = "sensor_msgs/Imu";
@@ -26,4 +29,47 @@ public class Imu implements org.ros.internal.message.Message, java.io.Serializab
 	private double[] linear_acceleration_covariance;
 	public double[] getLinearAccelerationCovariance() { return linear_acceleration_covariance; }
 	public void setLinearAccelerationCovariance(double[] value) { linear_acceleration_covariance = value; }
+	private float compass_heading_degrees;
+	public float getCompassHeadingDegrees() { return compass_heading_degrees; }
+	public void setCompassHeadingDegrees(float value) { compass_heading_degrees = value; }
+	private float pitch;
+	public float getPitch() { return pitch; }
+	public void setPitch(float value) { pitch = value; }
+	private float roll;
+	public float getRoll() { return roll; }
+	public void setRoll(float value) { roll = value; }
+	private float temperature;
+	public float getTemperature() { return temperature; }
+	public void setTemperature(float value) { temperature = value; }
+	public JSONObject toJSON() {
+		JSONObject jobj = new JSONObject();
+		jobj.put("type", _TYPE);
+		if(header != null)
+		jobj.put("header", header.toJSON());
+		jobj.put("compass_heading_degrees", compass_heading_degrees);
+		jobj.put("roll",  roll);
+		jobj.put("pitch", pitch);
+		jobj.put("temperature", temperature);
+		if(orientation != null)
+		jobj.put("orientation", orientation.toJSON());
+		if(orientation_covariance != null) {
+			JSONArray jarray = new JSONArray(orientation_covariance);
+			jobj.put("orientation_covariance", jarray);
+		}
+		if(angular_velocity != null) {
+			jobj.put("angular_velocity", angular_velocity.toJSON());
+		}
+		if(angular_velocity_covariance != null) {
+			JSONArray jarray = new JSONArray(angular_velocity_covariance);
+			jobj.put("angular_velocity_covariance", jarray);
+		}
+		if(linear_acceleration != null) {
+			jobj.put("linear_acceleration", linear_acceleration.toJSON());
+		}
+		if(linear_acceleration_covariance != null) {
+			JSONArray jarray = new JSONArray(linear_acceleration_covariance);
+			jobj.put("linear_acceleration_covariance", jarray);
+		}	
+		return jobj;
+	}
 }
